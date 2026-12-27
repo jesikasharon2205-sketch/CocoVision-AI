@@ -2,206 +2,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CocoVision AI - Smart Quality Inspection</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172d42">
+  <meta name="description" content="CocoVision AI - AI-assisted visual quality inspection prototype.">
+  <title>CocoVision AI | Quality Intelligence</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header class="header">
-    <div>
-        <h1>🥥 CocoVision AI</h1>
-        <p>AI-Powered Product Quality Inspection</p>
+  <!-- HEADER -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CocoVision AI home">
+      <div class="brand-icon">C</div>
+      <div class="brand-copy">
+        <h1>CocoVision<span> AI</span></h1>
+        <p>QUALITY INTELLIGENCE</p>
+      </div>
+    </a>
+
+    <div class="header-right">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        <span>Inspection workspace</span>
+      </div>
+      <span class="version-label">PROTOTYPE 01</span>
     </div>
-    <span class="system-status" id="modelStatus">Model Not Loaded</span>
-</header>
+  </header>
 
-<main class="container">
+  <main class="main-container">
 
-    <section class="intro">
-        <h2>Smart Product Inspection</h2>
+    <!-- PAGE INTRODUCTION -->
+    <section class="page-intro">
+      <div class="intro-copy">
+        <div class="breadcrumb">OPERATIONS <span>/</span> QUALITY CONTROL</div>
+        <h2>Visual Inspection</h2>
         <p>
-            Detect and classify areca leaf plates and wood-pressed oil packages
-            using artificial intelligence.
+          An intelligent visual classification workspace for
+          areca leaf plates and wood-pressed oil packages.
         </p>
+      </div>
+
+      <div class="model-card">
+        <div class="model-card-label">MODEL CONNECTION</div>
+        <div id="modelStatus" class="model-status">
+          <span class="status-dot"></span>
+          Model Not Loaded
+        </div>
+      </div>
     </section>
 
-    <section class="stats">
+    <!-- OVERVIEW METRICS -->
+    <section class="metrics-grid">
 
-        <div class="stat-card">
-            <h3>Total Inspections</h3>
-            <p id="totalCount">0</p>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Total Inspections</span>
+          <span class="metric-icon">01</span>
         </div>
+        <div class="metric-number" id="totalCount">0</div>
+        <div class="metric-foot">Total recorded checks</div>
+      </article>
 
-        <div class="stat-card">
-            <h3>Passed</h3>
-            <p id="goodCount">0</p>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Passed</span>
+          <span class="metric-icon icon-green">02</span>
         </div>
+        <div class="metric-number" id="goodCount">0</div>
+        <div class="metric-foot">Good product predictions</div>
+      </article>
 
-        <div class="stat-card">
-            <h3>Defective</h3>
-            <p id="defectCount">0</p>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Rejected</span>
+          <span class="metric-icon icon-red">03</span>
         </div>
+        <div class="metric-number" id="defectCount">0</div>
+        <div class="metric-foot">Defect predictions</div>
+      </article>
 
-        <div class="stat-card">
-            <h3>Needs Review</h3>
-            <p id="reviewCount">0</p>
+      <article class="metric-card">
+        <div class="metric-top">
+          <span>Needs Review</span>
+          <span class="metric-icon icon-amber">04</span>
         </div>
-
-    </section>
-
-    <section class="model-info">
-        <h3>AI Model Classes</h3>
-        <div class="class-list">
-            <span>Areca Plate - Good</span>
-            <span>Areca Plate - Defect</span>
-            <span>Oil Package - Good</span>
-            <span>Oil Package - Defect</span>
-            <span>Background - Empty</span>
-        </div>
-    </section>
-
-    <section class="inspection-grid">
-
-        <div class="panel">
-
-            <h2>Live Camera Inspection</h2>
-
-            <div class="camera-container">
-
-                <video id="camera" autoplay playsinline muted></video>
-
-                <div id="cameraPlaceholder">
-                    <p>📷</p>
-                    <p>Camera preview will appear here</p>
-                </div>
-
-            </div>
-
-            <p id="cameraStatus">Camera is currently stopped.</p>
-
-            <div class="button-group">
-                <button id="startBtn" class="primary-btn">
-                    Start Camera
-                </button>
-
-                <button id="stopBtn" class="danger-btn" disabled>
-                    Stop Camera
-                </button>
-            </div>
-
-            <button id="captureBtn" class="secondary-btn" disabled>
-                Capture Inspection
-            </button>
-
-            <div class="upload-section">
-                <h3>Upload Product Image</h3>
-
-                <input
-                    type="file"
-                    id="uploadInput"
-                    accept="image/*"
-                >
-
-                <img id="uploadPreview" alt="Uploaded product preview">
-            </div>
-
-        </div>
-
-        <div class="panel">
-
-            <h2>AI Inspection Result</h2>
-
-            <div id="resultBox" class="result-box neutral">
-
-                <h2 id="prediction">WAITING</h2>
-
-                <h3 id="productDetected">No product detected</h3>
-
-                <p id="resultMessage">
-                    Start the camera or upload an image.
-                </p>
-
-                <div class="confidence-section">
-                    <div class="confidence-heading">
-                        <span>AI Confidence</span>
-                        <span id="confidence">0%</span>
-                    </div>
-
-                    <div class="progress-track">
-                        <div id="confidenceBar"></div>
-                    </div>
-
-                    <p id="confidenceValue">0%</p>
-                </div>
-
-            </div>
-
-            <div class="disclaimer">
-                <strong>Note:</strong>
-                This is an educational prototype. It is not an industrially
-                certified inspection system. Always verify product quality
-                manually.
-            </div>
-
-        </div>
+        <div class="metric-number" id="reviewCount">0</div>
+        <div class="metric-foot">Manual checks recommended</div>
+      </article>
 
     </section>
 
-    <section class="panel history-section">
+    <!-- INSPECTION WORKSPACE -->
+    <section class="workspace">
 
-        <div class="history-heading">
-            <h2>Inspection History</h2>
+      <!-- IMAGE INPUT -->
+      <section class="surface input-panel">
 
+        <div class="section-heading">
+          <div>
+            <div class="section-eyebrow">01 / IMAGE ACQUISITION</div>
+            <h3>Inspection Station</h3>
+            <p>Connect a camera or provide a product image.</p>
+          </div>
+          <span class="subtle-tag">INPUT</span>
+        </div>
+
+        <div class="camera-container">
+
+          <video id="camera" autoplay playsinline muted></video>
+
+          <img
+            id="uploadPreview"
+            class="upload-preview"
+            alt="Uploaded product preview"
+          >
+
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <div class="camera-icon">
+              <span></span>
+            </div>
+            <h4>Camera is ready to connect</h4>
+            <p>
+              Start the webcam or upload an image
+              to begin visual inspection.
+            </p>
+          </div>
+
+          <div class="camera-label">
+            <span class="camera-live-dot"></span>
+            IMAGE INPUT
+          </div>
+
+        </div>
+
+        <div class="camera-status-row">
+          <span class="status-dot"></span>
+          <span id="cameraStatus">Camera is not active</span>
+        </div>
+
+        <div class="camera-actions">
+          <button id="startBtn" class="button button-primary" type="button">
+            <span class="button-icon">▶</span>
+            Start Camera
+          </button>
+
+          <button id="stopBtn" class="button button-secondary" type="button">
+            Stop Camera
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="upload-area">
+          <div class="upload-copy">
+            <div class="upload-title">Upload product image</div>
+            <p>Select a saved image for AI classification.</p>
+          </div>
+
+          <label for="uploadInput" class="button button-outline">
+            Choose Image
+          </label>
+
+          <input
+            type="file"
+            id="uploadInput"
+            accept="image/*"
+            hidden
+          >
+        </div>
+
+      </section>
+
+      <!-- PREDICTION RESULT -->
+      <section class="surface analysis-panel">
+
+        <div class="section-heading">
+          <div>
+            <div class="section-eyebrow">02 / MODEL OUTPUT</div>
+            <h3>Inspection Analysis</h3>
+            <p>AI-generated product classification.</p>
+          </div>
+          <span class="subtle-tag">RESULT</span>
+        </div>
+
+        <div id="resultBox" class="result-box neutral">
+
+          <div class="result-topline">
+            <span class="result-status-indicator"></span>
+            <span id="prediction">WAITING</span>
+          </div>
+
+          <h4 id="productDetected">Awaiting product image</h4>
+
+          <p id="resultMessage">
+            Start the camera or upload an image to receive a prediction.
+          </p>
+
+        </div>
+
+        <div class="confidence-area">
+          <div class="confidence-header">
+            <span>Prediction confidence</span>
+            <strong id="confidence">0%</strong>
+          </div>
+
+          <div class="confidence-track">
+            <div id="confidenceBar" class="confidence-fill"></div>
+          </div>
+
+          <p class="confidence-note">
+            Confidence represents the model's prediction score,
+            not guaranteed classification accuracy.
+          </p>
+
+          <span id="confidenceValue" class="confidence-value">0%</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="classification-guide">
+          <div class="guide-heading">Classification outcomes</div>
+
+          <div class="guide-item">
+            <span class="guide-dot guide-green"></span>
             <div>
-                <button id="exportBtn" class="secondary-btn">
-                    Export CSV
-                </button>
-
-                <button id="clearBtn" class="danger-btn">
-                    Clear History
-                </button>
+              <strong>PASS</strong>
+              <span>Good product classification</span>
             </div>
+          </div>
+
+          <div class="guide-item">
+            <span class="guide-dot guide-red"></span>
+            <div>
+              <strong>DEFECT</strong>
+              <span>Visible defect classification</span>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <span class="guide-dot guide-amber"></span>
+            <div>
+              <strong>REVIEW</strong>
+              <span>Manual verification recommended</span>
+            </div>
+          </div>
+
+          <div class="guide-item">
+            <span class="guide-dot guide-grey"></span>
+            <div>
+              <strong>NO PRODUCT</strong>
+              <span>No target product detected</span>
+            </div>
+          </div>
         </div>
 
-        <div class="table-container">
+        <button id="captureBtn" class="button button-primary capture-button" type="button">
+          Capture Inspection
+        </button>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>Time</th>
-                        <th>Product</th>
-                        <th>Result</th>
-                        <th>Confidence</th>
-                    </tr>
-                </thead>
-
-                <tbody id="historyBody">
-                    <tr>
-                        <td colspan="4">No inspections yet.</td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </div>
+      </section>
 
     </section>
 
-</main>
+    <!-- MODEL CONFIGURATION -->
+    <section class="surface model-section">
 
-<footer>
-    <p>© 2026 CocoVision AI | Smart Quality Inspection Prototype</p>
-</footer>
+      <div class="section-heading">
+        <div>
+          <div class="section-eyebrow">03 / MODEL CONFIGURATION</div>
+          <h3>Classification Categories</h3>
+          <p>Five categories used by the trained image classification model.</p>
+        </div>
+        <span class="subtle-tag">5 CLASSES</span>
+      </div>
 
-<!-- IMPORTANT: Load libraries in this exact order -->
+      <div class="class-grid">
 
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+        <div class="class-item">
+          <span class="class-index">01</span>
+          <strong>Areca_Plate_Good</strong>
+          <p>Good areca leaf plate</p>
+        </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+        <div class="class-item">
+          <span class="class-index">02</span>
+          <strong>Areca_Plate_Defect</strong>
+          <p>Defective areca leaf plate</p>
+        </div>
 
-<script src="script.js"></script>
+        <div class="class-item">
+          <span class="class-index">03</span>
+          <strong>Oil_Package_Good</strong>
+          <p>Good oil package</p>
+        </div>
+
+        <div class="class-item">
+          <span class="class-index">04</span>
+          <strong>Oil_Package_Defect</strong>
+          <p>Defective oil package</p>
+        </div>
+
+        <div class="class-item">
+          <span class="class-index">05</span>
+          <strong>Background_Empty</strong>
+          <p>Background / no product</p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- INSPECTION HISTORY -->
+    <section class="surface history-section">
+
+      <div class="history-heading">
+        <div class="section-heading-text">
+          <div class="section-eyebrow">04 / RECORD MANAGEMENT</div>
+          <h3>Inspection History</h3>
+          <p>Review and export previously captured records.</p>
+        </div>
+
+        <div class="history-actions">
+          <button id="exportBtn" class="button button-outline" type="button">
+            Export CSV
+          </button>
+
+          <button id="clearBtn" class="button button-danger" type="button">
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>Inspection ID</th>
+              <th>Date &amp; Time</th>
+              <th>Product</th>
+              <th>Result</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+
+          <tbody id="historyBody">
+            <tr>
+              <td colspan="5" class="empty-history">
+                No inspection records available.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- NOTICE -->
+    <section class="notice">
+      <div class="notice-mark">i</div>
+      <div>
+        <strong>Prototype and validation notice</strong>
+        <p>
+          CocoVision AI is an educational visual inspection prototype.
+          It has not been industrially validated or certified.
+          Image classification may produce incorrect results and must
+          not replace manual quality inspection.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-brand">CocoVision <span>AI</span></div>
+    <div>VISUAL QUALITY INTELLIGENCE</div>
+    <div>PROTOTYPE VERSION 1.0</div>
+  </footer>
+
+  <!-- LIBRARIES: KEEP THIS ORDER -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
