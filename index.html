@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f3e9">
+  <meta name="theme-color" content="#f7f3e7">
   <meta name="description" content="CocoVision AI - A human-centred visual quality inspection assistant for areca leaf plates and oil packages.">
+
   <title>CocoVision AI | Quality with Care</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -14,115 +16,161 @@
 
   <!-- HEADER -->
   <header class="topbar">
+
     <a class="brand" href="#" aria-label="CocoVision AI home">
-      <div class="brand-icon">C<span>.</span></div>
-      <div class="brand-copy">
-        <h1>CocoVision<span> AI</span></h1>
-        <p>QUALITY WITH CARE</p>
-      </div>
+
+      <span class="brand-leaf" aria-hidden="true">❧</span>
+
+      <span class="brand-copy">
+        <strong>CocoVision <span>AI</span></strong>
+        <small>QUALITY WITH CARE</small>
+      </span>
+
     </a>
 
     <div class="header-right">
+
       <div class="system-status">
         <span class="status-dot"></span>
         <span>Your inspection workspace</span>
       </div>
+
       <span class="version-label">WORKING PROTOTYPE</span>
+
     </div>
+
   </header>
+
 
   <main class="main-container">
 
-    <!-- WELCOME -->
+    <!-- HERO SECTION -->
     <section class="page-intro">
+
       <div class="intro-copy">
-        <div class="breadcrumb">HOME <span>/</span> QUALITY INSPECTION</div>
-        <div class="welcome-label">
-          <span class="welcome-leaf">✳</span>
-          A LITTLE MORE CARE IN EVERY CHECK
+
+        <div class="breadcrumb">
+          OPERATIONS <span>/</span> QUALITY CONTROL
         </div>
-        <h2>Good quality begins<br>with <span>care.</span></h2>
+
+        <h2>
+          Good quality begins<br>
+          with <span>care.</span>
+        </h2>
+
         <p>
-          Welcome to CocoVision AI. A simple, AI-assisted way to check
-          the appearance of areca leaf plates and wood-pressed oil packages.
-          Designed to support people who care about product quality.
+          An intelligent visual classification workspace
+          for areca leaf plates and wood-pressed oil packages.
         </p>
+
       </div>
 
+
+      <!-- MODEL STATUS -->
       <div class="model-card">
-        <div class="model-card-label">AI MODEL STATUS</div>
+
+        <div class="model-card-label">
+          AI MODEL STATUS
+        </div>
+
         <div id="modelStatus" class="model-status">
           <span class="status-dot"></span>
           Model Not Loaded
         </div>
-        <p class="model-helper">Your inspection assistant will appear here.</p>
+
+        <p class="model-helper">
+          Ready to assist with your inspection.
+        </p>
+
       </div>
+
     </section>
 
-    <!-- OVERVIEW -->
-    <section class="metrics-intro">
-      <div>
-        <h3>Your inspection overview</h3>
-        <p>A quick look at the checks recorded in this session.</p>
-      </div>
-      <span class="overview-note">A little progress, one check at a time.</span>
-    </section>
 
+    <!-- INSPECTION STATISTICS -->
     <section class="metrics-grid">
 
-      <article class="metric-card">
-        <div class="metric-top">
-          <span>Total Inspections</span>
-          <span class="metric-icon">◎</span>
+      <article class="metric-card metric-total">
+
+        <div class="metric-icon">▤</div>
+
+        <div>
+          <div class="metric-label">Total Inspections</div>
+          <div class="metric-number" id="totalCount">0</div>
+          <div class="metric-foot">All recorded checks</div>
         </div>
-        <div class="metric-number" id="totalCount">0</div>
-        <div class="metric-foot">All recorded checks</div>
+
       </article>
+
 
       <article class="metric-card metric-good">
-        <div class="metric-top">
-          <span>Passed</span>
-          <span class="metric-icon icon-green">✓</span>
+
+        <div class="metric-icon">✓</div>
+
+        <div>
+          <div class="metric-label">Passed</div>
+          <div class="metric-number" id="goodCount">0</div>
+          <div class="metric-foot">Good product predictions</div>
         </div>
-        <div class="metric-number" id="goodCount">0</div>
-        <div class="metric-foot">Good product predictions</div>
+
       </article>
+
 
       <article class="metric-card metric-defect">
-        <div class="metric-top">
-          <span>Rejected</span>
-          <span class="metric-icon icon-red">!</span>
+
+        <div class="metric-icon">!</div>
+
+        <div>
+          <div class="metric-label">Rejected</div>
+          <div class="metric-number" id="defectCount">0</div>
+          <div class="metric-foot">Possible defects identified</div>
         </div>
-        <div class="metric-number" id="defectCount">0</div>
-        <div class="metric-foot">Possible defects identified</div>
+
       </article>
 
+
       <article class="metric-card metric-review">
-        <div class="metric-top">
-          <span>Needs Review</span>
-          <span class="metric-icon icon-amber">↗</span>
+
+        <div class="metric-icon">⌕</div>
+
+        <div>
+          <div class="metric-label">Needs Review</div>
+          <div class="metric-number" id="reviewCount">0</div>
+          <div class="metric-foot">Manual checks recommended</div>
         </div>
-        <div class="metric-number" id="reviewCount">0</div>
-        <div class="metric-foot">A closer look is recommended</div>
+
       </article>
 
     </section>
+
 
     <!-- INSPECTION WORKSPACE -->
     <section class="workspace">
 
-      <!-- IMAGE INPUT -->
+
+      <!-- CAMERA AND IMAGE INPUT -->
       <section class="surface input-panel">
 
         <div class="section-heading">
+
           <div>
-            <div class="section-eyebrow">LET'S TAKE A LOOK</div>
-            <h3>Product inspection</h3>
-            <p>Bring a product into view or choose a saved image.</p>
+            <span class="section-eyebrow">
+              01 / IMAGE ACQUISITION
+            </span>
+
+            <h3>Inspection Station</h3>
+
+            <p>
+              Connect a camera or provide a product image.
+            </p>
           </div>
-          <span class="subtle-tag">STEP 01</span>
+
+          <span class="subtle-tag">INPUT</span>
+
         </div>
 
+
+        <!-- CAMERA -->
         <div class="camera-container">
 
           <video id="camera" autoplay playsinline muted></video>
@@ -134,14 +182,18 @@
           >
 
           <div id="cameraPlaceholder" class="camera-placeholder">
+
             <div class="camera-icon">
               <span></span>
             </div>
+
             <h4>Ready when you are</h4>
+
             <p>
-              Start your webcam or upload a product photo.
-              We'll take a closer look together.
+              Start your webcam or upload a product photo
+              for an AI-assisted visual check.
             </p>
+
           </div>
 
           <div class="camera-label">
@@ -151,33 +203,68 @@
 
         </div>
 
+
+        <!-- CAMERA STATUS -->
         <div class="camera-status-row">
+
           <span class="status-dot"></span>
-          <span id="cameraStatus">Camera is not active</span>
+
+          <span id="cameraStatus">
+            Camera is not active
+          </span>
+
         </div>
 
+
+        <!-- CAMERA BUTTONS -->
         <div class="camera-actions">
-          <button id="startBtn" class="button button-primary" type="button">
+
+          <button
+            id="startBtn"
+            class="button button-primary"
+            type="button"
+          >
             <span class="button-icon">▶</span>
             Start Camera
           </button>
 
-          <button id="stopBtn" class="button button-secondary" type="button">
-            Stop Camera
+
+          <button
+            id="stopBtn"
+            class="button button-secondary"
+            type="button"
+          >
+            ■ &nbsp;Stop Camera
           </button>
+
         </div>
+
 
         <div class="divider"></div>
 
+
+        <!-- IMAGE UPLOAD -->
         <div class="upload-area">
+
+          <div class="upload-symbol">⇧</div>
+
           <div class="upload-copy">
-            <div class="upload-title">Prefer an existing photo?</div>
-            <p>Choose a product image from your device.</p>
+
+            <div class="upload-title">
+              Upload product image
+            </div>
+
+            <p>
+              Select a saved image for AI classification.
+            </p>
+
           </div>
 
+
           <label for="uploadInput" class="button button-outline">
-            Choose Image
+            ▧ &nbsp;Choose Image
           </label>
+
 
           <input
             type="file"
@@ -185,172 +272,315 @@
             accept="image/*"
             hidden
           >
+
         </div>
 
       </section>
 
-      <!-- RESULT -->
+
+
+      <!-- AI ANALYSIS -->
       <section class="surface analysis-panel">
 
         <div class="section-heading">
+
           <div>
-            <div class="section-eyebrow">A CLOSER LOOK</div>
-            <h3>Inspection result</h3>
-            <p>Here's what the AI model thinks about the image.</p>
+
+            <span class="section-eyebrow">
+              02 / MODEL OUTPUT
+            </span>
+
+            <h3>Inspection Analysis</h3>
+
+            <p>
+              Here's what the AI model thinks about the image.
+            </p>
+
           </div>
-          <span class="subtle-tag">STEP 02</span>
+
+          <span class="subtle-tag">RESULT</span>
+
         </div>
 
+
+        <!-- RESULT -->
         <div id="resultBox" class="result-box neutral">
 
           <div class="result-topline">
+
             <span class="result-status-indicator"></span>
+
             <span id="prediction">WAITING</span>
+
           </div>
 
-          <h4 id="productDetected">Waiting for a product</h4>
+
+          <h4 id="productDetected">
+            Waiting for a product
+          </h4>
+
 
           <p id="resultMessage">
-            Start the camera or upload an image to begin your first inspection.
+            Start the camera or upload an image
+            to begin your first inspection.
           </p>
 
         </div>
 
+
+        <!-- CONFIDENCE -->
         <div class="confidence-area">
+
           <div class="confidence-header">
-            <span>Model confidence</span>
+
+            <span>Prediction Confidence</span>
+
             <strong id="confidence">0%</strong>
+
           </div>
+
 
           <div class="confidence-track">
-            <div id="confidenceBar" class="confidence-fill"></div>
+
+            <div
+              id="confidenceBar"
+              class="confidence-fill"
+            ></div>
+
           </div>
+
 
           <p class="confidence-note">
-            This score reflects the model's confidence in its prediction.
-            It is not a guarantee that the result is correct.
+            This score reflects the model's confidence,
+            not a guarantee that the result is correct.
           </p>
 
-          <span id="confidenceValue" class="confidence-value">0%</span>
+
+          <span id="confidenceValue" class="confidence-value">
+            0%
+          </span>
+
         </div>
 
-        <div class="divider"></div>
 
+        <div class="divider compact-divider"></div>
+
+
+        <!-- CLASSIFICATION GUIDE -->
         <div class="classification-guide">
-          <div class="guide-heading">How to read the result</div>
 
-          <div class="guide-item">
-            <span class="guide-dot guide-green"></span>
-            <div>
-              <strong>PASS</strong>
-              <span>Looks good to the model</span>
-            </div>
+          <div class="guide-heading">
+            Classification Guide
           </div>
 
-          <div class="guide-item">
-            <span class="guide-dot guide-red"></span>
-            <div>
-              <strong>DEFECT</strong>
-              <span>Possible visible defect</span>
+
+          <div class="guide-grid">
+
+            <div class="guide-item">
+
+              <span class="guide-dot guide-green"></span>
+
+              <div>
+                <strong>PASS</strong>
+                <span>Good product</span>
+              </div>
+
             </div>
+
+
+            <div class="guide-item">
+
+              <span class="guide-dot guide-red"></span>
+
+              <div>
+                <strong>DEFECT</strong>
+                <span>Possible defect</span>
+              </div>
+
+            </div>
+
+
+            <div class="guide-item">
+
+              <span class="guide-dot guide-amber"></span>
+
+              <div>
+                <strong>REVIEW</strong>
+                <span>Check manually</span>
+              </div>
+
+            </div>
+
+
+            <div class="guide-item">
+
+              <span class="guide-dot guide-grey"></span>
+
+              <div>
+                <strong>NO PRODUCT</strong>
+                <span>No target found</span>
+              </div>
+
+            </div>
+
           </div>
 
-          <div class="guide-item">
-            <span class="guide-dot guide-amber"></span>
-            <div>
-              <strong>REVIEW</strong>
-              <span>Please check this one manually</span>
-            </div>
-          </div>
-
-          <div class="guide-item">
-            <span class="guide-dot guide-grey"></span>
-            <div>
-              <strong>NO PRODUCT</strong>
-              <span>No target product recognised</span>
-            </div>
-          </div>
         </div>
 
-        <button id="captureBtn" class="button button-primary capture-button" type="button">
-          Save This Inspection
+
+        <!-- CAPTURE BUTTON -->
+        <button
+          id="captureBtn"
+          class="button button-primary capture-button"
+          type="button"
+        >
+          <span>▣</span>
+          Capture Inspection
         </button>
 
       </section>
 
     </section>
 
+
+
     <!-- CLASSIFICATION CATEGORIES -->
     <section class="surface model-section">
 
       <div class="section-heading">
+
         <div>
-          <div class="section-eyebrow">WHAT THE MODEL KNOWS</div>
-          <h3>Products we're checking</h3>
-          <p>These are the five image categories used by the trained model.</p>
+
+          <span class="section-eyebrow">
+            03 / MODEL CONFIGURATION
+          </span>
+
+          <h3>Classification Categories</h3>
+
+          <p>
+            Five categories used by the trained model.
+          </p>
+
         </div>
-        <span class="subtle-tag">5 CATEGORIES</span>
+
+        <span class="subtle-tag">5 CLASSES</span>
+
       </div>
+
 
       <div class="class-grid">
 
+
         <div class="class-item">
-          <span class="class-index">01</span>
+
+          <div class="class-art plate-art">◉</div>
+
           <strong>Areca_Plate_Good</strong>
+
           <p>Good areca leaf plate</p>
+
         </div>
 
+
         <div class="class-item">
-          <span class="class-index">02</span>
+
+          <div class="class-art plate-art plate-muted">◉</div>
+
           <strong>Areca_Plate_Defect</strong>
-          <p>Areca plate with possible defects</p>
+
+          <p>Plate with possible defects</p>
+
         </div>
 
+
         <div class="class-item">
-          <span class="class-index">03</span>
+
+          <div class="class-art oil-art">▥</div>
+
           <strong>Oil_Package_Good</strong>
+
           <p>Good oil package</p>
+
         </div>
 
+
         <div class="class-item">
-          <span class="class-index">04</span>
+
+          <div class="class-art oil-art oil-muted">▥</div>
+
           <strong>Oil_Package_Defect</strong>
-          <p>Oil package with possible defects</p>
+
+          <p>Package with possible defects</p>
+
         </div>
 
+
         <div class="class-item">
-          <span class="class-index">05</span>
+
+          <div class="class-art leaf-art">❧</div>
+
           <strong>Background_Empty</strong>
-          <p>No target product in view</p>
+
+          <p>No target product found</p>
+
         </div>
 
       </div>
+
     </section>
 
-    <!-- HISTORY -->
+
+
+    <!-- INSPECTION HISTORY -->
     <section class="surface history-section">
 
       <div class="history-heading">
+
         <div class="section-heading-text">
-          <div class="section-eyebrow">KEEPING A RECORD</div>
-          <h3>Your inspection history</h3>
-          <p>Every saved check stays here so you can look back at it.</p>
+
+          <span class="section-eyebrow">
+            04 / RECORD MANAGEMENT
+          </span>
+
+          <h3>Inspection History</h3>
+
+          <p>
+            Review and export previously captured records.
+          </p>
+
         </div>
+
 
         <div class="history-actions">
-          <button id="exportBtn" class="button button-outline" type="button">
-            Export CSV
+
+          <button
+            id="exportBtn"
+            class="button button-outline"
+            type="button"
+          >
+            ↓ &nbsp;Export CSV
           </button>
 
-          <button id="clearBtn" class="button button-danger" type="button">
-            Clear History
+
+          <button
+            id="clearBtn"
+            class="button button-danger"
+            type="button"
+          >
+            ♧ &nbsp;Clear History
           </button>
+
         </div>
+
       </div>
 
+
       <div class="table-container">
+
         <table class="history-table">
+
           <thead>
+
             <tr>
               <th>Inspection ID</th>
               <th>Date &amp; Time</th>
@@ -358,46 +588,82 @@
               <th>Result</th>
               <th>Confidence</th>
             </tr>
+
           </thead>
 
+
           <tbody id="historyBody">
+
             <tr>
+
               <td colspan="5" class="empty-history">
-                No inspections saved yet. Your records will appear here.
+                No inspections saved yet.
+                Your records will appear here.
               </td>
+
             </tr>
+
           </tbody>
+
         </table>
+
       </div>
 
     </section>
 
-    <!-- HUMAN-CENTRED NOTE -->
+
+
+    <!-- HUMAN-CENTRED NOTICE -->
     <section class="care-note">
+
       <div class="care-icon">♡</div>
+
       <div>
-        <strong>Technology can help. People make the final call.</strong>
+
+        <strong>
+          Technology can help. People make the final call.
+        </strong>
+
         <p>
-          CocoVision AI is an educational visual inspection prototype.
-          It is designed to support quality checks, not replace human judgement.
-          The model may make mistakes, so please verify every result manually.
+          CocoVision AI is an educational visual inspection
+          prototype. It supports quality checks, not replaces
+          human judgement. Please verify every result manually.
           It has not been industrially validated or certified.
         </p>
+
       </div>
+
     </section>
 
   </main>
 
+
+
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-brand">CocoVision <span>AI</span></div>
-    <div>MADE WITH CARE · BUILT TO SUPPORT QUALITY</div>
-    <div>PROTOTYPE VERSION 1.0</div>
+
+    <div class="footer-brand">
+      <span class="footer-leaf">❧</span>
+      CocoVision AI
+    </div>
+
+    <div>
+      MADE WITH CARE · BUILT TO SUPPORT QUALITY
+    </div>
+
+    <div>
+      PROTOTYPE VERSION 1.0
+    </div>
+
   </footer>
+
+
 
   <!-- LIBRARIES: KEEP THIS ORDER -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
   <script src="script.js"></script>
 
 </body>
